@@ -231,10 +231,14 @@ export default function ParticipantesPage() {
 	}, [filteredParticipantes])
 
 	const handleContactadoChange = (participanteId: string, contactado: boolean) => {
-		setParticipantesState(prevState => 
-			prevState.map(participante => 
-				participante.id === participanteId 
-					? { ...participante, contactado, fechaConfirmacion: contactado ? new Date().toISOString().split('T')[0] : null }
+		setParticipantesState((prevState) =>
+			prevState.map((participante) =>
+				participante.id === participanteId
+					? {
+							...participante,
+							contactado,
+							fechaConfirmacion: contactado ? new Date().toISOString().split("T")[0] : null,
+						}
 					: participante
 			)
 		)
@@ -253,7 +257,7 @@ export default function ParticipantesPage() {
 	}
 
 	return (
-		<div className="flex h-screen bg-white">
+		<div className="flex h-screen flex-1 bg-white">
 			<AppSidebar />
 			<div className="flex flex-1 flex-col overflow-hidden">
 				<Navbar />
@@ -317,9 +321,7 @@ export default function ParticipantesPage() {
 									<Globe className="h-4 w-4 text-[#FF6600]" />
 								</CardHeader>
 								<CardContent>
-									<div className="text-2xl font-bold text-[#FF6600]">
-										{filteredStats.paises}
-									</div>
+									<div className="text-2xl font-bold text-[#FF6600]">{filteredStats.paises}</div>
 									<p className="text-xs text-gray-500">países diferentes</p>
 								</CardContent>
 							</Card>
@@ -554,9 +556,11 @@ export default function ParticipantesPage() {
 																			<DialogTitle className="text-xl font-bold text-black">
 																				{participante.nombre}
 																			</DialogTitle>
-																			<DialogDescription className="text-gray-600 flex items-center space-x-2">
+																			<DialogDescription className="flex items-center space-x-2 text-gray-600">
 																				<Flag className="h-3 w-3" />
-																				<span>{participante.pais} • {participante.edad} años</span>
+																				<span>
+																					{participante.pais} • {participante.edad} años
+																				</span>
 																			</DialogDescription>
 																		</div>
 																	</div>
@@ -565,30 +569,40 @@ export default function ParticipantesPage() {
 																{/* Información Personal */}
 																<div className="space-y-6 py-4">
 																	<div>
-																		<h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+																		<h3 className="mb-4 flex items-center text-lg font-semibold text-black">
 																			<User className="mr-2 h-5 w-5 text-[#FF6600]" />
 																			Información Personal
 																		</h3>
 																		<div className="grid grid-cols-2 gap-6">
 																			<div className="space-y-3">
-																				<div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-																					<div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-																						<span className="text-blue-600 font-mono text-sm">ID</span>
+																				<div className="flex items-center space-x-3 rounded-lg bg-gray-50 p-3">
+																					<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
+																						<span className="font-mono text-sm text-blue-600">
+																							ID
+																						</span>
 																					</div>
 																					<div>
-																						<p className="text-xs text-gray-500 uppercase tracking-wide">Identidad</p>
-																						<p className="font-medium text-black">{participante.identidad}</p>
+																						<p className="text-xs tracking-wide text-gray-500 uppercase">
+																							Identidad
+																						</p>
+																						<p className="font-medium text-black">
+																							{participante.identidad}
+																						</p>
 																					</div>
 																				</div>
 																			</div>
 																			<div className="space-y-3">
-																				<div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-																					<div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-																						<Globe className="w-5 h-5 text-green-600" />
+																				<div className="flex items-center space-x-3 rounded-lg bg-gray-50 p-3">
+																					<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100">
+																						<Globe className="h-5 w-5 text-green-600" />
 																					</div>
 																					<div>
-																						<p className="text-xs text-gray-500 uppercase tracking-wide">Nacionalidad</p>
-																						<p className="font-medium text-black">{participante.pais}</p>
+																						<p className="text-xs tracking-wide text-gray-500 uppercase">
+																							Nacionalidad
+																						</p>
+																						<p className="font-medium text-black">
+																							{participante.pais}
+																						</p>
 																					</div>
 																				</div>
 																			</div>
@@ -597,30 +611,38 @@ export default function ParticipantesPage() {
 
 																	{/* Información de Contacto */}
 																	<div>
-																		<h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+																		<h3 className="mb-4 flex items-center text-lg font-semibold text-black">
 																			<Phone className="mr-2 h-5 w-5 text-[#FF6600]" />
 																			Información de Contacto
 																		</h3>
 																		<div className="grid grid-cols-1 gap-4">
-																			<div className="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-																				<div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-																					<Phone className="w-5 h-5 text-blue-600" />
+																			<div className="flex items-center space-x-3 rounded-lg border border-gray-200 p-4 transition-colors hover:bg-gray-50">
+																				<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
+																					<Phone className="h-5 w-5 text-blue-600" />
 																				</div>
 																				<div className="flex-1">
-																					<p className="text-xs text-gray-500 uppercase tracking-wide">Teléfono</p>
-																					<p className="font-medium text-black">{participante.telefono}</p>
+																					<p className="text-xs tracking-wide text-gray-500 uppercase">
+																						Teléfono
+																					</p>
+																					<p className="font-medium text-black">
+																						{participante.telefono}
+																					</p>
 																				</div>
 																				<Button variant="outline" size="sm" className="rounded-lg">
 																					Llamar
 																				</Button>
 																			</div>
-																			<div className="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-																				<div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-																					<Mail className="w-5 h-5 text-green-600" />
+																			<div className="flex items-center space-x-3 rounded-lg border border-gray-200 p-4 transition-colors hover:bg-gray-50">
+																				<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100">
+																					<Mail className="h-5 w-5 text-green-600" />
 																				</div>
 																				<div className="flex-1">
-																					<p className="text-xs text-gray-500 uppercase tracking-wide">Email</p>
-																					<p className="font-medium text-black">{participante.email}</p>
+																					<p className="text-xs tracking-wide text-gray-500 uppercase">
+																						Email
+																					</p>
+																					<p className="font-medium text-black">
+																						{participante.email}
+																					</p>
 																				</div>
 																				<Button variant="outline" size="sm" className="rounded-lg">
 																					Enviar
@@ -631,58 +653,78 @@ export default function ParticipantesPage() {
 
 																	{/* Información del Viaje */}
 																	<div>
-																		<h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+																		<h3 className="mb-4 flex items-center text-lg font-semibold text-black">
 																			<CheckCircle className="mr-2 h-5 w-5 text-[#FF6600]" />
 																			Detalles del Viaje
 																		</h3>
 																		<div className="grid grid-cols-2 gap-6">
 																			<div className="space-y-4">
-																				<div className="flex items-center space-x-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
-																					<div className="w-10 h-10 bg-[#FF6600] rounded-lg flex items-center justify-center">
-																						<span className="text-white font-mono text-xs">{participante.voucher.split('-')[2]}</span>
+																				<div className="flex items-center space-x-3 rounded-lg border border-orange-200 bg-orange-50 p-3">
+																					<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF6600]">
+																						<span className="font-mono text-xs text-white">
+																							{participante.voucher.split("-")[2]}
+																						</span>
 																					</div>
 																					<div>
-																						<p className="text-xs text-orange-600 uppercase tracking-wide">Voucher</p>
-																						<p className="font-medium text-black">{participante.voucher}</p>
-																						<p className="text-sm text-gray-600">{participante.tour}</p>
+																						<p className="text-xs tracking-wide text-orange-600 uppercase">
+																							Voucher
+																						</p>
+																						<p className="font-medium text-black">
+																							{participante.voucher}
+																						</p>
+																						<p className="text-sm text-gray-600">
+																							{participante.tour}
+																						</p>
 																					</div>
 																				</div>
-																				
-																				<div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-																					<div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-																						<Hotel className="w-5 h-5 text-purple-600" />
+
+																				<div className="flex items-center space-x-3 rounded-lg bg-gray-50 p-3">
+																					<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100">
+																						<Hotel className="h-5 w-5 text-purple-600" />
 																					</div>
 																					<div>
-																						<p className="text-xs text-gray-500 uppercase tracking-wide">Alojamiento</p>
-																						<p className="font-medium text-black">{participante.hotel}</p>
+																						<p className="text-xs tracking-wide text-gray-500 uppercase">
+																							Alojamiento
+																						</p>
+																						<p className="font-medium text-black">
+																							{participante.hotel}
+																						</p>
 																					</div>
 																				</div>
 																			</div>
 
 																			<div className="space-y-4">
-																				<div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-																					<div className="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
-																						<Utensils className="w-5 h-5 text-yellow-600" />
+																				<div className="flex items-center space-x-3 rounded-lg bg-gray-50 p-3">
+																					<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-100">
+																						<Utensils className="h-5 w-5 text-yellow-600" />
 																					</div>
 																					<div>
-																						<p className="text-xs text-gray-500 uppercase tracking-wide">Alimentación</p>
-																						<AlimentacionBadge alimentacion={participante.alimentacion} />
+																						<p className="text-xs tracking-wide text-gray-500 uppercase">
+																							Alimentación
+																						</p>
+																						<AlimentacionBadge
+																							alimentacion={participante.alimentacion}
+																						/>
 																					</div>
 																				</div>
 
-																				<div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-																					<div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
-																						<Clock className="w-5 h-5 text-indigo-600" />
+																				<div className="flex items-center space-x-3 rounded-lg bg-gray-50 p-3">
+																					<div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100">
+																						<Clock className="h-5 w-5 text-indigo-600" />
 																					</div>
 																					<div>
-																						<p className="text-xs text-gray-500 uppercase tracking-wide">Confirmación</p>
+																						<p className="text-xs tracking-wide text-gray-500 uppercase">
+																							Confirmación
+																						</p>
 																						{participante.fechaConfirmacion ? (
 																							<div className="flex items-center space-x-2">
 																								<Badge className="bg-green-100 text-green-800">
 																									<CheckCircle className="mr-1 h-3 w-3" />
 																									Confirmado
 																								</Badge>
-																								<span className="text-sm text-gray-600">{participante.fechaConfirmacion}</span>
+																								<span className="text-sm text-gray-600">
+																									{participante.fechaConfirmacion}
+																								</span>
 																							</div>
 																						) : (
 																							<Badge className="bg-yellow-100 text-yellow-800">
@@ -698,12 +740,14 @@ export default function ParticipantesPage() {
 
 																	{/* Observaciones */}
 																	<div>
-																		<h3 className="text-lg font-semibold text-black mb-4 flex items-center">
+																		<h3 className="mb-4 flex items-center text-lg font-semibold text-black">
 																			<AlertCircle className="mr-2 h-5 w-5 text-[#FF6600]" />
 																			Observaciones Especiales
 																		</h3>
-																		<div className="bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-lg p-4">
-																			<p className="text-black leading-relaxed">{participante.observaciones}</p>
+																		<div className="rounded-lg border border-orange-200 bg-gradient-to-r from-orange-50 to-yellow-50 p-4">
+																			<p className="leading-relaxed text-black">
+																				{participante.observaciones}
+																			</p>
 																		</div>
 																	</div>
 																</div>
@@ -714,7 +758,7 @@ export default function ParticipantesPage() {
 															variant="ghost"
 															size="sm"
 															disabled
-															className="rounded-lg text-gray-400 cursor-not-allowed"
+															className="cursor-not-allowed rounded-lg text-gray-400"
 															title="Función no disponible"
 														>
 															<Edit className="h-4 w-4" />
